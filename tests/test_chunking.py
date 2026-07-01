@@ -4,7 +4,7 @@ from langchain_text_splitters import CharacterTextSplitter
 def test_character_splitter_respects_newlines():
     text = "Line one.\nLine two.\nLine three."
     splitter = CharacterTextSplitter(
-        separators=["\n"],
+        separator="\n",
         chunk_size=20,
         chunk_overlap=0,
     )

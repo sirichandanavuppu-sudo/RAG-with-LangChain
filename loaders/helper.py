@@ -1,8 +1,8 @@
 from dotenv import load_dotenv
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
-from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 load_dotenv()
 
@@ -58,10 +58,12 @@ def ask_from_docs(docs, question, llm=None, embeddings=None):
     context = build_context(relevant_docs)
 
     print("F. Creating Chain")
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", "You are a helpful assistant for question-answering tasks."),
-        ("human", "Context: {context}\n\nQuestion: {question}\n\nAnswer:"),
-    ])
+    prompt = ChatPromptTemplate.from_messages(
+        [
+            ("system", "You are a helpful assistant for question-answering tasks."),
+            ("human", "Context: {context}\n\nQuestion: {question}\n\nAnswer:"),
+        ]
+    )
     chain = prompt | llm | StrOutputParser()
 
     print("G. Calling Qwen")

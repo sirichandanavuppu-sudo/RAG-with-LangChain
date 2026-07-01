@@ -6,14 +6,10 @@ LLMs are becoming more powerful.
 RAG helps LLMs access private data.
 """
 
-splitter = CharacterTextSplitter(
-    separators=["\n"],
-    chunk_size=50,
-    chunk_overlap=10
-)
+splitter = CharacterTextSplitter(separator="\n", chunk_size=50, chunk_overlap=10)
 
 chunks = splitter.split_text(text)
 
 for i, chunk in enumerate(chunks):
-    print(f"Chunk {i+1}")
+    print(f"Chunk {i + 1}")
     print(chunk)

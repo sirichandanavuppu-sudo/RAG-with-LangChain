@@ -1,12 +1,11 @@
 from pathlib import Path
 
 import pytest
+from helper import ask_from_docs, build_context, split_documents
 from langchain_community.document_loaders import TextLoader
 from langchain_core.documents import Document
 from langchain_core.embeddings import FakeEmbeddings
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
-
-from helper import ask_from_docs, build_context, split_documents
 
 SAMPLE_NEWS = Path(__file__).parent.parent / "loaders" / "today_news.txt"
 
