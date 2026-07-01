@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+*.log
+
+# Vector DB / model caches
+.chroma/
+*.faiss
+*.pkl
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.swp

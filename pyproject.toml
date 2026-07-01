@@ -1,0 +1,23 @@
+[project]
+name = "rag-with-langchain"
+version = "0.1.0"
+description = "Local RAG learning project with LangChain"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["loaders"]
+testpaths = ["tests"]
+markers = [
+    "integration: tests that need Ollama or downloaded embedding models",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"chunking/*" = ["E402"]
+"loaders/*Loader.py" = ["E402"]

@@ -1,0 +1,11 @@
+# Minimal deps for CI and fast unit tests (no torch / Ollama required)
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+faiss-cpu>=1.9.0
+python-dotenv==1.1.1
+pypdf==6.0.0
+beautifulsoup4==4.14.2
+
+pytest>=8.0.0
+ruff>=0.8.0

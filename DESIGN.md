@@ -280,7 +280,20 @@ Scripts print step labels (`A. Splitting`, `B. Creating FAISS`, etc.) for debugg
 
 ---
 
-## 12. Glossary
+## 12. CI/CD
+
+Automated pipelines run on GitHub Actions. Full learning guide: [`docs/CICD.md`](docs/CICD.md).
+
+| Workflow | Trigger | Purpose |
+|----------|---------|---------|
+| **CI** (`.github/workflows/ci.yml`) | Push / PR to `main` | Ruff lint + pytest (Python 3.11 & 3.12) |
+| **CD** (`.github/workflows/cd.yml`) | CI success on `main`, manual dispatch, or `v*` tags | Package `.tar.gz` artifact; GitHub Release on tags |
+
+Tests use `FakeEmbeddings` and `FakeListChatModel` so CI does not need Ollama or torch. Local full-stack runs still use Ollama and Hugging Face via lazy loading in `helper.py`.
+
+---
+
+## 13. Glossary
 
 | Term | Meaning |
 |------|---------|
@@ -293,8 +306,9 @@ Scripts print step labels (`A. Splitting`, `B. Creating FAISS`, etc.) for debugg
 
 ---
 
-## 13. Document History
+## 14. Document History
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 0.1 | 2026-07-01 | — | Initial design doc from existing codebase |
+| 0.2 | 2026-07-01 | — | Added CI/CD section and pipeline reference |
